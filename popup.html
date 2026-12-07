@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    body {
+      width: 320px;
+      font-family: -apple-system, "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 12px;
+      color: #222;
+    }
+    h1 {
+      font-size: 14px;
+      margin: 0 0 10px;
+    }
+    button {
+      font-size: 13px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      background: #fff;
+      cursor: pointer;
+      width: 100%;
+      margin-bottom: 6px;
+    }
+    button.primary {
+      background: #d97757;
+      color: #fff;
+      border: none;
+    }
+    #status {
+      font-size: 12px;
+      color: #666;
+      margin: 6px 0;
+      min-height: 14px;
+    }
+    #list {
+      max-height: 260px;
+      overflow-y: auto;
+      margin-top: 8px;
+      border-top: 1px solid #eee;
+    }
+    .item {
+      display: flex;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid #eee;
+    }
+    .item img {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid #ddd;
+      flex-shrink: 0;
+    }
+    .item .meta {
+      flex: 1;
+      min-width: 0;
+    }
+    .item .path {
+      font-size: 11px;
+      color: #888;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .item .note {
+      font-size: 12px;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .item .del {
+      background: none;
+      border: none;
+      color: #b33;
+      cursor: pointer;
+      font-size: 12px;
+      width: auto;
+      padding: 0 4px;
+    }
+    .settings {
+      margin-top: 10px;
+      border-top: 1px solid #eee;
+      padding-top: 8px;
+    }
+    .settings label {
+      font-size: 11px;
+      color: #666;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .settings .row {
+      display: flex;
+      gap: 6px;
+    }
+    .settings input[type="text"] {
+      flex: 1;
+      font-size: 12px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+    .settings button {
+      width: auto;
+      margin: 0;
+      padding: 6px 10px;
+    }
+    .hint {
+      font-size: 10px;
+      color: #999;
+      margin-top: 4px;
+    }
+    kbd {
+      background: #eee;
+      border-radius: 3px;
+      padding: 1px 4px;
+      font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Claude UI Annotator</h1>
+  <button id="start" class="primary">Start annotating this page</button>
+  <div class="hint">or press <kbd>Ctrl/Cmd+Shift+U</kbd> on the page, <kbd>Esc</kbd> to stop</div>
+  <button id="shortcuts" style="margin-top: 4px;">Change keyboard shortcut…</button>
+  <div id="status"></div>
+  <button id="export">Export all (markdown + screenshots)</button>
+  <button id="clear">Clear all annotations</button>
+  <div id="list"></div>
+  <div class="settings">
+    <label for="folder">Downloads subfolder (relative to your Downloads folder — Chrome extensions can't write outside it)</label>
+    <div class="row">
+      <input type="text" id="folder" placeholder="claude-ui-annotations" />
+      <button id="saveFolder">Save</button>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Claude UI Annotator",
+  "version": "1.0.0",
+  "description": "Highlight and annotate UI elements across pages, then export a markdown report with cropped screenshots for Claude.",
+  "permissions": ["activeTab", "scripting", "storage", "unlimitedStorage", "downloads", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Claude UI Annotator"
+  },
+  "commands": {
+    "toggle-annotate": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+U",
+        "mac": "Command+Shift+U"
+      },
+      "description": "Toggle annotate mode on the current page"
+    }
+  }
+}
