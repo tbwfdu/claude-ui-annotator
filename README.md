@@ -64,3 +64,7 @@ Hand the whole `export-<timestamp>` folder to Claude Code (or drag `report.md`,
 - Element HTML is truncated at ~3000 characters to keep storage/export sane;
   bump the `limit` in `content.js` (`truncatedOuterHTML`) if you need more.
 - Everything stays local — no network calls, no external services.
+
+## License
+
+Released under the [MIT License](LICENSE). Use is also subject to the Omnissa Flings License Agreement.
