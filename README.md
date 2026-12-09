@@ -4,6 +4,17 @@ A small Chrome extension for exactly one job: click on parts of a UI that need
 to change, jot a note, and export everything (URL, path, selector, HTML, and
 a cropped screenshot) as a markdown report you can hand to Claude/Claude Code.
 
+## Screenshots
+
+Shown on an example shop page (all names and prices are made up).
+
+| | |
+|---|---|
+| ![The popup](docs/images/popup.png) | ![Annotate mode, with the element under the pointer outlined](docs/images/select-element.png) |
+| The popup: start annotating, export or clear | Annotate mode: the element under the pointer is outlined |
+| ![The note box](docs/images/add-note.png) | ![Extension loaded in Chrome](docs/images/extension-loaded.png) |
+| Type a note and save the annotation | Load it unpacked from `chrome://extensions` |
+
 ## Why this exists
 
 Built because existing tools each fell short on one of:
